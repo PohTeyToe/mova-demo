@@ -1,0 +1,1 @@
+{"name":"mova-floor-pass","private":true,"type":"module","scripts":{"test":"playwright test","start":"python3 -m http.server 46122 --bind 127.0.0.1"},"devDependencies":{"@playwright/test":"1.66.0"}}

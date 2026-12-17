@@ -1,0 +1,13 @@
+README.md
+PRODUCT.md
+tests/
+test.cjs
+playwright.config.js
+test-results/
+node_modules/
+.env*
+*.log
+BRIEF.md
+REVIEW.md
+screenshots/
+.git/

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floor Pass — Three prospects for MoVA</title>
+<meta name="description" content="Pick a cybersecurity exhibitor, read a tailored pitch and play its sample QR booth experience. An independent demo for MoVA.">
+<link rel="icon" href="assets/pass.svg">
+<link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="folder" viewBox="0 0 32 32"><path fill="#ffa412" d="M2 9q0-3 3-3h7l4 4h12q2 0 2 3v13H2Z"/><path fill="#fff" d="M5 12h21v10H5z"/><path fill="#ffd34e" d="M1 14h30l-2 12q0 2-2 2H5q-2 0-2-2Z"/></symbol>
+ <symbol id="alert" viewBox="0 0 32 32"><path fill="#6270df" d="M4 3h24q3 0 3 3v17q0 3-3 3H16l-9 5v-5H4q-3 0-3-3V6q0-3 3-3"/><path stroke="#fff" stroke-width="2.6" d="M5 15h5l3-6 5 11 3-5h6"/></symbol>
+ <symbol id="doc" viewBox="0 0 32 32"><path fill="#649cff" d="M5 2h15l7 7v21H5z"/><path fill="#2248bb" d="M20 2v8h7z"/><path stroke="white" d="M10 14h12M10 19h12M10 24h6"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="scan" viewBox="0 0 24 24"><path d="M2 7V2h5m10 0h5v5m0 10v5h-5M7 22H2v-5M6 6h4v4H6zm8 0h4v4h-4zm-8 8h4v4H6zm8 0h1v1h-1zm4 0v4h-4"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect width="13" height="14" x="8" y="8" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="hand" viewBox="0 0 24 24"><path d="m7 12-2-8q2-4 4-1l2 7 6-1q5 0 4 6l-1 5-10 2-7-7q-1-4 4-2l2 1"/></symbol>
+</svg>
+<header>
+ <div class="wordmark"><img src="assets/pass.svg" width="39" height="39" alt="">Floor Pass</div>
+ <span class="credit">Independent demo for <b>MoVA</b></span>
+ <nav><button id="sources">Sources</button><button id="motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button></nav>
+</header>
+<main>
+ <section class="exhibit" aria-label="Prospect floor">
+  <div class="intro">
+    <a id="study" class="reference" href="https://www.movarts.com/case-studies/fortinet-fcswest2026" target="_blank" rel="noopener">MoVA’s floor hunt <i>·</i> Fortinet FCS West 2026 <svg><use href="#out"/></svg></a>
+    <h1><em>About half</em> of active players reached each sponsor booth.</h1>
+  </div>
+  <div class="model">
+   <div class="prompt"><svg><use href="#hand"/></svg> Pick a booth to pitch</div>
+   <img class="floor" src="assets/floor.webp" alt="Illustrative trade show floor with three example prospects for MoVA" width="2048" height="1495">
+   <svg class="route" viewBox="0 0 890 650" aria-hidden="true">
+    <path id="track" d="M445 552V352"/>
+    <use href="#track" class="flow"/>
+    <g class="traveler"><ellipse rx="14" ry="7" class="shadow"/><svg x="-32" y="-90" width="64" height="105" overflow="hidden"><image class="walker" href="assets/walk.webp" width="512" height="315"/></svg></g>
+   </svg>
+   <div id="booths" role="group" aria-label="Pick a booth to pitch"></div>
+  </div>
+  <p class="note">Sample floor · RSAC 2026 &amp; 2027 exhibitors</p>
+ </section>
+ <section class="pass" aria-label="MoVA prospect pitch">
+  <div class="strap" aria-hidden="true"><div></div></div>
+  <div class="ticket">
+   <div class="clip" aria-hidden="true"></div>
+   <div id="pitch" aria-live="polite" aria-atomic="true"></div>
+   <div class="stub">
+    <button class="primary" id="try"><svg><use href="#scan"/></svg>Try the booth demo<svg><use href="#arrow"/></svg></button>
+    <span>Simulated QR scan · No email needed</span>
+   </div>
+  </div>
+ </section>
+</main>
+<dialog aria-labelledby="title">
+ <button id="close-dialog" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>
