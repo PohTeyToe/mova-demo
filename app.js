@@ -48,7 +48,7 @@ function select(i) {
     animation.currentTime = document.body.classList.contains('paused') ? duration * .6 : 0
   })
   $('#pitch').innerHTML = `
-   <div class="eyebrow">MoVA prospect <span>${number(i)} / 03</span></div>
+   <div class="eyebrow">${event.includes('2027') ? 'Upcoming booth' : 'Past booth'} <span>${number(i)} / 03</span></div>
    <h2>${name}</h2>
    <div class="event">${source(event, url)}</div>
    <div class="recipient"><span>Pitch</span> ${buyer}</div>
@@ -154,7 +154,7 @@ function handoff(request) {
    <div class="record">${topic} · ${when} · ${none ? 'Declined contact' : demo ? 'Demo requested' : 'One tip requested'}</div>
    ${none ? '<p>Leave this visitor out of email and call lists, regardless of timing.</p>' :
       `<p class="message">${message}</p><small>${demo ? 'Send a demo invitation only.' : 'No sales sequence.'} No email sent.</small>`}
-   <button class="primary" id="back">Back to the ${name} pitch ${icon('arrow')}</button>
+   <button class="primary" id="back">Back to the ${name} booth ${icon('arrow')}</button>
    <button id="again">Play again</button>`)
   $('#again').onclick = scan
   $('#back').onclick = () => dialog.close()

@@ -132,7 +132,7 @@ test('all booth pitches, all quiz answers and every permission and timing combin
         }
         await fit(page)
         if (demo || now) await shot(page,name+'-'+title.replaceAll(' ','-'))
-        if (none && !now) await tap(dialog,'Back to the '+name+' pitch')
+        if (none && !now) await tap(dialog,'Back to the '+name+' booth')
         else await tap(dialog,'Play again')
       }
     }
