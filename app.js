@@ -3,6 +3,12 @@ import { accounts } from './data.js'
 const $ = selector => document.querySelector(selector)
 const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`
 const source = (text, url) => `<a href="${url}" target="_blank" rel="noopener">${text} ${icon('out')}</a>`
+// A double-click counts as one. The page changes under the pointer, so the second click would press something new.
+document.addEventListener('click', event => {
+  if (event.detail < 2) return
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}, true)
 const dialog = $('dialog')
 const sheet = $('#sheet')
 const motion = $('#motion')

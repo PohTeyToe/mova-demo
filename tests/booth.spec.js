@@ -173,6 +173,27 @@ test('clipboard refusal, retry, interruption, repeated selection and reset', asy
   await expect(dialog).toHaveCount(0)
 })
 
+test('a double-click counts as one click', async ({page,isMobile}) => {
+  test.skip(isMobile,'Mouse double-click on the desktop layout')
+  const dialog = page.getByRole('dialog')
+  const twice = async (root, name) => {
+    const box = await button(root,name).boundingBox()
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2)
+  }
+  await tap(page,'Pause motion')
+  await twice(page,'Try the booth demo')
+  await expect(dialog).toHaveAccessibleName(accounts[0].game)
+  await twice(dialog,accounts[0].options[accounts[0].correct])
+  await expect(dialog).toHaveAccessibleName('Good catch!')
+  await twice(dialog,'Yes, this quarter')
+  await expect(dialog).toHaveAccessibleName('After the booth')
+  await tap(dialog,'No contact')
+  await expect(dialog).toContainText('Declined contact')
+  await twice(dialog,'Back to the Varonis booth')
+  await expect(dialog).toHaveCount(0)
+  await expect(button(page,'Pitch Varonis')).toHaveAttribute('aria-pressed','true')
+})
+
 test('all links open the cited public pages', async ({page,context}) => {
   test.skip(!process.env.CHECK_LINKS,'Opt-in network check')
   const dialog=page.getByRole('dialog')
